@@ -1,0 +1,14 @@
+# Copy this file to terraform.tfvars and update values before applying.
+prefix                     = "winpydev"
+location                   = "eastus2"
+rdp_source_address_prefix  = "203.0.113.0/24"
+admin_username             = "winpyadmin"
+# admin_password          = "ChangeMe!12345"  # Uncomment to supply your own password.
+public_ip_dns_label        = "winpydev-tools"
+vm_size                    = "Standard_D4s_v5"
+os_disk_size_gb            = 128
+timezone                   = "Pacific Standard Time"
+
+extra_tags = {
+  Project = "Azure Windows Python"
+}
