@@ -98,7 +98,7 @@ variable "image_offer" {
 variable "image_sku" {
   description = "SKU of the Marketplace image."
   type        = string
-  default     = "win11-22h2-pro"
+  default     = "win11-23h2-pro"
 }
 
 variable "image_version" {

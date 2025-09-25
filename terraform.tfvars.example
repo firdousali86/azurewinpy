@@ -8,6 +8,7 @@ public_ip_dns_label        = "winpydev-tools"
 vm_size                    = "Standard_D4s_v5"
 os_disk_size_gb            = 128
 timezone                   = "Pacific Standard Time"
+image_sku                  = "win11-23h2-pro"
 
 extra_tags = {
   Project = "Azure Windows Python"
