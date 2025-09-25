@@ -32,7 +32,7 @@ variable "admin_password" {
 variable "vm_size" {
   description = "Azure VM size for the Windows workstation."
   type        = string
-  default     = "Standard_D4s_v5"
+  default     = "Standard_B2ms"
 }
 
 variable "os_disk_type" {

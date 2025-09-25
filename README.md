@@ -38,6 +38,7 @@ When you are done with the workstation, remove all resources with `terraform des
 ## Customization
 
 - Change the VM image by overriding `image_publisher`, `image_offer`, `image_sku`, and `image_version`. Windows 11 images can vary by region; use `az vm image list --publisher MicrosoftWindowsDesktop --offer windows-11 --all --location <region>` to discover supported SKUs.
+- Select a different `vm_size` if your subscription lacks quota for the default size; `Standard_B2ms` is a lightweight option available in most regions.
 - Adjust the base tooling installed by editing `scripts/install-dev-tools.ps1` to add or remove Chocolatey packages.
 - Provide your own administrator password by setting `admin_password` in `terraform.tfvars`; otherwise a strong password is generated and surfaced as a sensitive output.
 - Add more tags using the `extra_tags` variable for cost allocation or governance.
