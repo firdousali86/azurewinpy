@@ -19,7 +19,7 @@ provider "azurerm" {
 }
 
 resource "random_password" "admin" {
-  count = var.admin_password == null || trim(var.admin_password) == "" ? 1 : 0
+  count = local.supplied_admin_password == "" ? 1 : 0
 
   length           = 20
   min_lower        = 3
@@ -32,7 +32,8 @@ resource "random_password" "admin" {
 
 locals {
   generated_admin_password = try(random_password.admin[0].result, null)
-  admin_password           = var.admin_password != null && trim(var.admin_password) != "" ? var.admin_password : local.generated_admin_password
+  supplied_admin_password  = var.admin_password == null ? "" : trimspace(var.admin_password)
+  admin_password           = local.supplied_admin_password != "" ? local.supplied_admin_password : local.generated_admin_password
 
   dev_tools_script_base64 = textencodebase64(file("${path.module}/scripts/install-dev-tools.ps1"), "UTF-16LE")
   dev_tools_command       = "powershell -ExecutionPolicy Bypass -EncodedCommand ${local.dev_tools_script_base64}"
