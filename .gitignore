@@ -1,0 +1,25 @@
+# Terraform directories
+.terraform/
+
+# Terraform state files
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+crash.*.log
+
+# Local override files
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# IDE/editor artifacts
+.vscode/
+.idea/
+.DS_Store
+
+# Python-related caches (for provisioning scripts/tests)
+__pycache__/
+*.pyc
